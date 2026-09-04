@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — TacticalPrints</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body data-page="">
+
+<div id="site-header"></div>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="error-page">
+        <div class="error-code mono">404</div>
+        <h1 style="margin-top:10px;" data-i18n="error.title"></h1>
+        <p style="color:var(--text-dim); margin-bottom:24px;" data-i18n="error.sub"></p>
+        <div class="cta-row" style="justify-content:center; display:flex; gap:14px;">
+          <a href="index.html" class="btn" data-i18n="error.home_btn"></a>
+          <a href="shop.html" class="btn btn-outline" data-i18n="error.shop_btn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/cart.js"></script>
+<script>TP.ready(() => {});</script>
+</body>
+</html>

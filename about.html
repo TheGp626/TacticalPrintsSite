@@ -7,81 +7,51 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 </head>
-<body>
+<body data-page="about">
 
-<div class="topbar">Relaunch in progress — placeholder photos until real prints are shot. Read the disclaimer before ordering.</div>
-
-<header class="site-header">
-  <div class="nav-wrap">
-    <a href="index.html" class="brand"><img src="assets/logo.svg" alt="Tactical Prints Lab" class="brand-logo"> TacticalPrints</a>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html" class="active">Info</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <a href="cart.html" class="cart-link">Cart <span class="cart-count">0</span></a>
-    </div>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main>
   <section class="section">
     <div class="container" style="max-width:820px;">
-      <span class="eyebrow">The story</span>
-      <h1 style="font-size:38px; margin-top:14px;">Same name, new lineup.</h1>
-      <p style="color:var(--text-dim); font-size:17px;">
-        <strong style="color:var(--text);">Tactical Prints Lab</strong> started as a one-category shop: bookmarks, printed
-        in whatever design felt right that week. The relaunch keeps the name and the printers running overtime, but
-        widens the lineup — airsoft loadout parts, everyday-carry fixes, the original bookmarks, and a novelty chess
-        line for people who like their board games with a sense of humor.
-      </p>
-      <p style="color:var(--text-dim); font-size:17px;">
-        Everything is designed and printed to order across both FDM and resin (MSLA) printers. No warehouse, no mass
-        production — just a print queue and someone paying attention to it.
-      </p>
+      <span class="eyebrow" data-i18n="about.eyebrow"></span>
+      <h1 style="font-size:38px; margin-top:14px;" data-i18n="about.title"></h1>
+      <p style="color:var(--text-dim); font-size:17px;" data-i18n-html="about.p1_html"></p>
+      <p style="color:var(--text-dim); font-size:17px;" data-i18n="about.p2"></p>
 
       <div class="stat-row" style="margin:36px 0;">
-        <div class="stat"><div class="num">4</div><div class="lbl">Product lines</div></div>
-        <div class="stat"><div class="num">FDM+MSLA</div><div class="lbl">Print processes</div></div>
-        <div class="stat"><div class="num">100%</div><div class="lbl">Printed to order</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl" data-i18n="about.stat_lines_label"></div></div>
+        <div class="stat"><div class="num mono" style="font-size:22px;">FDM+MSLA</div><div class="lbl" data-i18n="about.stat_processes_label"></div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl" data-i18n="about.stat_order_label"></div></div>
       </div>
 
-      <h2 style="font-size:24px; margin-top:40px;">Disclaimer</h2>
-      <div class="disclaimer" style="margin-bottom:16px;">
-        <strong>Photos:</strong> most product images on this site are placeholders while the catalog gets reshot with
-        actual prints. Colors, finish, and small details on the real item may differ from what's pictured.
-      </div>
-      <div class="disclaimer" style="margin-bottom:16px;">
-        <strong>Color availability:</strong> not every color shown or described is guaranteed in stock — filament on
-        hand varies. Get in touch if you want something specific and I'll confirm before you order.
-      </div>
-      <div class="disclaimer" style="border-color:var(--danger);">
-        <strong>18+ content:</strong> the Novelty Chess line contains adult humor. It's listed and described plainly
-        on the product page — no explicit imagery, just don't order it for your nephew's birthday.
-      </div>
+      <h2 style="font-size:24px; margin-top:40px;" data-i18n="about.disclaimer_heading"></h2>
+      <div class="disclaimer" style="margin-bottom:16px;" data-i18n-html="about.disclaimer_photos_html"></div>
+      <div class="disclaimer" style="margin-bottom:16px;" data-i18n-html="about.disclaimer_colors_html"></div>
+      <div class="disclaimer" style="border-color:var(--danger);" data-i18n-html="about.disclaimer_adult_html"></div>
 
-      <div class="panel" style="margin-top:36px;">
-        <h4 style="margin-bottom:10px;">Reach out</h4>
-        <p style="color:var(--text-dim); margin:0 0 6px;">Email: <a href="mailto:patryk@tacticalprints.de">patryk@tacticalprints.de</a></p>
-        <p style="color:var(--text-dim); margin:0;">Instagram: <a href="https://instagram.com/tacticalprints" target="_blank" rel="noopener">@tacticalprints</a></p>
-      </div>
+      <div class="panel" style="margin-top:36px;" id="contact-panel"></div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> TacticalPrints. All prints made to order.</span>
-      <span>Site under active relaunch — pricing &amp; checkout subject to change.</span>
-    </div>
-  </div>
-</footer>
+<footer class="site-footer" id="site-footer"></footer>
 
-<script src="assets/products.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
 <script src="assets/cart.js"></script>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+  TP.ready(({ settings }) => {
+    function render() {
+      document.getElementById("contact-panel").innerHTML = `
+        <h4 style="margin-bottom:10px;">${TP.t("about.reach_out_heading")}</h4>
+        <p style="color:var(--text-dim); margin:0 0 6px;">${TP.t("about.email_label")} <a href="mailto:${settings.email}">${settings.email}</a></p>
+        <p style="color:var(--text-dim); margin:0;">${TP.t("about.instagram_label")} <a href="https://instagram.com/${settings.instagram}" target="_blank" rel="noopener">@${settings.instagram}</a></p>
+      `;
+    }
+    render();
+    TP.onLangChange(render);
+  });
+</script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+# Sveltia CMS configuration for TacticalPrints
+# Docs: https://github.com/sveltia/sveltia-cms
+#
+# ---- ONE-TIME SETUP (see README.md for full steps) ----
+# 1. Replace `repo` below with your GitHub "owner/repo-name".
+# 2. Deploy the sveltia-cms-auth Cloudflare Worker and set `base_url` to its URL.
+# 3. Create a GitHub OAuth App pointing its callback at that Worker.
+
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME   # <-- change this
+  branch: main
+  base_url: https://YOUR-AUTH-WORKER.workers.dev   # <-- change this
+
+# Where uploaded product photos land. Referenced from products.json as
+# "images/products/<file>.jpg" — matches TP.productImage() in assets/app.js.
+media_folder: "images/products"
+public_folder: "/images/products"
+
+collections:
+  - name: "products"
+    label: "Products"
+    files:
+      - name: "catalog"
+        label: "Product Catalog"
+        file: "data/products.json"
+        fields:
+          - label: "Categories"
+            name: "categories"
+            widget: "list"
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Key", name: "key", widget: "string", hint: "Short id used in URLs, e.g. airsoft — no spaces" }
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Subtitle", name: "sub", widget: "string" }
+              - { label: "Accent color", name: "color", widget: "color" }
+
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — €{{fields.price}}"
+            fields:
+              - { label: "SKU / ID", name: "id", widget: "string", hint: "Unique, short, no spaces — e.g. as-07" }
+              - { label: "Name", name: "name", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["airsoft", "edc", "bookmarks", "chess"]
+                hint: "Must match a category Key above"
+              - { label: "Price (EUR)", name: "price", widget: "number", value_type: "float", min: 0 }
+              - { label: "Short description", name: "desc", widget: "string", hint: "Shown on product cards" }
+              - { label: "Full details", name: "details", widget: "text", required: false, hint: "Shown on the product page" }
+              - label: "Photos"
+                name: "images"
+                widget: "list"
+                field: { label: "Image", name: "image", widget: "image" }
+                required: false
+                hint: "Leave empty to use an auto-generated placeholder"
+              - label: "Available colors"
+                name: "colors"
+                widget: "list"
+                field: { label: "Color name", name: "color", widget: "string" }
+                required: false
+              - label: "Badge"
+                name: "badge"
+                widget: "select"
+                options: ["", "New", "Bestseller", "Limited"]
+                required: false
+              - { label: "18+ content", name: "adult", widget: "boolean", default: false }
+              - { label: "Featured on homepage", name: "featured", widget: "boolean", default: false }
+              - { label: "In stock / available", name: "available", widget: "boolean", default: true }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "general"
+        label: "General Settings"
+        file: "data/settings.json"
+        fields:
+          - { label: "Site name", name: "siteName", widget: "string" }
+          - label: "Tagline (per language)"
+            name: "tagline"
+            widget: "object"
+            fields:
+              - { label: "English", name: "en", widget: "string" }
+              - { label: "German", name: "de", widget: "string" }
+              - { label: "Polish", name: "pl", widget: "string" }
+          - label: "Announcement bar text (per language)"
+            name: "announcement"
+            widget: "object"
+            fields:
+              - { label: "English", name: "en", widget: "string" }
+              - { label: "German", name: "de", widget: "string" }
+              - { label: "Polish", name: "pl", widget: "string" }
+          - { label: "Contact email", name: "email", widget: "string" }
+          - { label: "Web3Forms access key (get one free at web3forms.com — powers the contact/custom-order/cart forms)", name: "web3formsKey", widget: "string", required: false }
+          - { label: "Instagram handle (no @)", name: "instagram", widget: "string", required: false }
+          - label: "Location line (per language)"
+            name: "location"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "English", name: "en", widget: "string" }
+              - { label: "German", name: "de", widget: "string" }
+              - { label: "Polish", name: "pl", widget: "string" }
+          - { label: "Currency symbol", name: "currency", widget: "string", default: "€" }

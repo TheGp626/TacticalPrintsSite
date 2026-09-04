@@ -1,0 +1,22 @@
+{
+  "siteName": "TacticalPrints",
+  "tagline": {
+    "en": "3D printed gear for people who actually use their gear",
+    "de": "3D-gedrucktes Gear für Leute, die ihr Gear wirklich benutzen",
+    "pl": "Drukowany 3D sprzęt dla ludzi, którzy naprawdę go używają"
+  },
+  "announcement": {
+    "en": "Relaunch in progress — placeholder photos until real prints are shot. Read the disclaimer before ordering.",
+    "de": "Neustart läuft — Platzhalterfotos, bis echte Prints fotografiert sind. Bitte den Hinweis vor der Bestellung lesen.",
+    "pl": "Trwa relaunch — tymczasowe zdjęcia do czasu sfotografowania prawdziwych wydruków. Przeczytaj zastrzeżenie przed zamówieniem."
+  },
+  "email": "patryk@tacticalprints.de",
+  "web3formsKey": "",
+  "instagram": "tacticalprints",
+  "location": {
+    "en": "Based in Germany, ships everywhere",
+    "de": "Sitz in Deutschland, Versand überallhin",
+    "pl": "Działa z Niemiec, wysyłka wszędzie"
+  },
+  "currency": "€"
+}

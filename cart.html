@@ -7,35 +7,20 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 </head>
-<body>
+<body data-page="cart">
 
-<div class="topbar">Relaunch in progress — placeholder photos until real prints are shot. Read the disclaimer before ordering.</div>
-
-<header class="site-header">
-  <div class="nav-wrap">
-    <a href="index.html" class="brand"><img src="assets/logo.svg" alt="Tactical Prints Lab" class="brand-logo"> TacticalPrints</a>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">Info</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <a href="cart.html" class="cart-link active">Cart <span class="cart-count">0</span></a>
-    </div>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main>
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Your Cart</h2>
+        <h2 data-i18n="cart.title"></h2>
       </div>
 
       <div class="panel" style="margin-bottom:20px; border-color:var(--orange-dim);">
-        <strong style="color:var(--orange); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; letter-spacing:0.04em;">Checkout note</strong>
-        <p style="margin:8px 0 0; color:var(--text-dim); font-size:14.5px;">Online payment isn't wired up yet — this cart is a working preview of the shop UI. Hitting checkout below will draft an email with your order so you can send it over manually while payment (Stripe / PayPal) gets set up.</p>
+        <strong style="color:var(--orange); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; letter-spacing:0.04em;" data-i18n="cart.checkout_note_label"></strong>
+        <p style="margin:8px 0 0; color:var(--text-dim); font-size:14.5px;" data-i18n="cart.checkout_note_text"></p>
       </div>
 
       <div id="cart-content"></div>
@@ -43,106 +28,205 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> TacticalPrints. All prints made to order.</span>
-      <span>Site under active relaunch — pricing &amp; checkout subject to change.</span>
-    </div>
-  </div>
-</footer>
+<footer class="site-footer" id="site-footer"></footer>
 
-<script src="assets/products.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
 <script src="assets/cart.js"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  function render() {
-    const lines = cartLines();
+  TP.ready(({ products, categories, settings }) => {
     const content = document.getElementById("cart-content");
+    let orderFormOpen = false;
 
-    if (!lines.length) {
+    function render() {
+      const lines = cartLines(products);
+
+      if (!lines.length) {
+        content.innerHTML = `
+          <div class="empty-cart">
+            <p>${TP.t("cart.empty_text")}</p>
+            <a href="shop.html" class="btn" style="margin-top:10px;">${TP.t("cart.browse_catalog")}</a>
+          </div>`;
+        return;
+      }
+
+      const rows = lines.map(l => `
+        <tr data-id="${l.id}" data-color="${l.color || ""}">
+          <td>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="cart-item-media"><img src="${TP.productImage(l)}" alt="${TP.esc(l.name)}"></div>
+              <div>
+                <div class="cart-item-name">${TP.esc(l.name)}</div>
+                <div class="product-cat">${TP.esc(categories[l.category].label)}</div>
+                ${l.color ? `<div class="cart-item-color">${TP.t("cart.color_prefix")} ${TP.esc(l.color)}</div>` : ""}
+              </div>
+            </div>
+          </td>
+          <td>${TP.money(l.price)}</td>
+          <td>
+            <div class="qty-control">
+              <button data-dec aria-label="Decrease quantity">−</button>
+              <input type="text" value="${l.qty}" data-qty readonly>
+              <button data-inc aria-label="Increase quantity">+</button>
+            </div>
+          </td>
+          <td>${TP.money(l.lineTotal)}</td>
+          <td><span class="remove-link" data-remove>${TP.t("cart.remove")}</span></td>
+        </tr>
+      `).join("");
+
+      const subtotal = cartSubtotal(products);
+
       content.innerHTML = `
-        <div class="empty-cart">
-          <p>Your cart is empty.</p>
-          <a href="shop.html" class="btn" style="margin-top:10px;">Browse the catalog</a>
-        </div>`;
-      return;
+        <div style="overflow-x:auto;">
+          <table class="cart-table">
+            <thead>
+              <tr><th>${TP.t("cart.table_product")}</th><th>${TP.t("cart.table_price")}</th><th>${TP.t("cart.table_qty")}</th><th>${TP.t("cart.table_total")}</th><th></th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:26px;">
+          <div class="cart-summary" style="min-width:320px; width:100%; max-width:420px;">
+            <div class="summary-row"><span>${TP.t("cart.subtotal")}</span><span>${TP.money(subtotal)}</span></div>
+            <div class="summary-row"><span>${TP.t("cart.shipping")}</span><span>${TP.t("cart.shipping_calc")}</span></div>
+            <div class="summary-row total"><span>${TP.t("cart.total")}</span><span>${TP.money(subtotal)}</span></div>
+            <button class="btn btn-block" id="open-order-btn" style="margin-top:16px;">${TP.t("cart.proceed")}</button>
+            <a href="shop.html" class="btn btn-outline btn-block" style="margin-top:10px;">${TP.t("cart.continue_shopping")}</a>
+          </div>
+        </div>
+        <div id="order-form-wrap" style="margin-top:34px; max-width:520px; margin-left:auto;"></div>
+      `;
+
+      content.querySelectorAll("[data-inc]").forEach(btn => btn.addEventListener("click", e => {
+        const tr = e.target.closest("tr");
+        const line = lines.find(l => l.id === tr.dataset.id && (l.color || "") === tr.dataset.color);
+        setQty(line.id, line.qty + 1, line.color);
+        render();
+      }));
+      content.querySelectorAll("[data-dec]").forEach(btn => btn.addEventListener("click", e => {
+        const tr = e.target.closest("tr");
+        const line = lines.find(l => l.id === tr.dataset.id && (l.color || "") === tr.dataset.color);
+        setQty(line.id, line.qty - 1, line.color);
+        render();
+      }));
+      content.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", e => {
+        const tr = e.target.closest("tr");
+        removeFromCart(tr.dataset.id, tr.dataset.color || null);
+        render();
+      }));
+
+      document.getElementById("open-order-btn").addEventListener("click", () => {
+        orderFormOpen = true;
+        renderOrderForm(lines, subtotal);
+        document.getElementById("order-form-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      if (orderFormOpen) renderOrderForm(lines, subtotal);
     }
 
-    const rows = lines.map(l => `
-      <tr data-id="${l.id}">
-        <td>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="cart-item-media"><img src="${l.img}" alt="${l.name}"></div>
-            <div>
-              <div class="cart-item-name">${l.name}</div>
-              <div class="product-cat">${CATEGORIES[l.category].label}</div>
+    function buildOrderText(lines, subtotal, name, address, notes) {
+      const na = TP.t("cart.order_empty_value");
+      const itemLines = lines.map(l => `${l.qty} x ${l.name}${l.color ? ` (${l.color})` : ""} — ${TP.money(l.lineTotal)}`).join("\n");
+      return `${TP.t("cart.order_intro")}\n\n${itemLines}\n\n${TP.t("cart.subtotal")}: ${TP.money(subtotal)}\n${TP.t("cart.order_shipping_note")}\n\n${TP.t("cart.order_name_label")}: ${name || na}\n${TP.t("cart.order_address_label")}:\n${address || na}\n\n${TP.t("cart.order_notes_label")}: ${notes || na}`;
+    }
+
+    function renderOrderForm(lines, subtotal) {
+      const wrap = document.getElementById("order-form-wrap");
+      wrap.innerHTML = `
+        <div class="hud-panel">
+          <h3 style="font-size:18px; margin-bottom:16px;">${TP.t("cart.order_heading")}</h3>
+          <form id="order-form">
+            <label for="order-name">${TP.t("cart.name_label")}</label>
+            <input type="text" id="order-name" required>
+
+            <label for="order-email">${TP.t("custom.email_label")}</label>
+            <input type="email" id="order-email" required>
+
+            <label for="order-address">${TP.t("cart.address_label")}</label>
+            <textarea id="order-address" required placeholder="${TP.t("cart.address_placeholder")}"></textarea>
+
+            <label for="order-notes">${TP.t("cart.notes_label")}</label>
+            <textarea id="order-notes" placeholder="${TP.t("cart.notes_placeholder")}"></textarea>
+
+            <div class="pd-field-label">${TP.t("cart.preview_label")}</div>
+            <div class="order-preview" id="order-preview"></div>
+
+            <input type="checkbox" name="botcheck" id="order-botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+            <p class="field-error" id="order-error" hidden></p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn">${TP.t("cart.email_btn")}</button>
+              <button type="button" class="btn btn-outline" id="copy-order-btn">${TP.t("cart.copy_btn")}</button>
             </div>
-          </div>
-        </td>
-        <td>€${l.price.toFixed(2)}</td>
-        <td>
-          <div class="qty-control">
-            <button data-dec>−</button>
-            <input type="text" value="${l.qty}" data-qty readonly>
-            <button data-inc>+</button>
-          </div>
-        </td>
-        <td>€${l.lineTotal.toFixed(2)}</td>
-        <td><span class="remove-link" data-remove>Remove</span></td>
-      </tr>
-    `).join("");
-
-    const subtotal = cartSubtotal();
-
-    content.innerHTML = `
-      <div style="overflow-x:auto;">
-        <table class="cart-table">
-          <thead>
-            <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <div style="display:flex; justify-content:flex-end; margin-top:26px;">
-        <div class="cart-summary" style="min-width:300px;">
-          <div class="summary-row"><span>Subtotal</span><span>€${subtotal.toFixed(2)}</span></div>
-          <div class="summary-row"><span>Shipping</span><span>Calculated at order</span></div>
-          <div class="summary-row total"><span>Total</span><span>€${subtotal.toFixed(2)}</span></div>
-          <button class="btn btn-block" id="checkout-btn" style="margin-top:16px;">Checkout (email order)</button>
-          <a href="shop.html" class="btn btn-outline btn-block" style="margin-top:10px;">Continue shopping</a>
+          </form>
         </div>
-      </div>
-    `;
+      `;
 
-    content.querySelectorAll("[data-inc]").forEach(btn => btn.addEventListener("click", e => {
-      const id = e.target.closest("tr").dataset.id;
-      const line = lines.find(l => l.id === id);
-      setQty(id, line.qty + 1);
-      render();
-    }));
-    content.querySelectorAll("[data-dec]").forEach(btn => btn.addEventListener("click", e => {
-      const id = e.target.closest("tr").dataset.id;
-      const line = lines.find(l => l.id === id);
-      setQty(id, line.qty - 1);
-      render();
-    }));
-    content.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", e => {
-      const id = e.target.closest("tr").dataset.id;
-      removeFromCart(id);
-      render();
-    }));
+      const nameEl = document.getElementById("order-name");
+      const emailEl = document.getElementById("order-email");
+      const addrEl = document.getElementById("order-address");
+      const notesEl = document.getElementById("order-notes");
+      const preview = document.getElementById("order-preview");
+      const errorEl = document.getElementById("order-error");
 
-    document.getElementById("checkout-btn").addEventListener("click", () => {
-      const body = lines.map(l => `${l.qty} x ${l.name} — €${l.lineTotal.toFixed(2)}`).join("%0D%0A");
-      const subject = encodeURIComponent("TacticalPrints order request");
-      const mailBody = `Hi, I'd like to order:%0D%0A%0D%0A${body}%0D%0A%0D%0ATotal: €${subtotal.toFixed(2)}%0D%0A%0D%0AName:%0D%0AShipping address:%0D%0A`;
-      window.location.href = `mailto:${CHECKOUT_EMAIL}?subject=${subject}&body=${mailBody}`;
-    });
-  }
+      function updatePreview() {
+        preview.textContent = buildOrderText(lines, subtotal, nameEl.value, addrEl.value, notesEl.value);
+      }
+      [nameEl, addrEl, notesEl].forEach(el => el.addEventListener("input", updatePreview));
+      updatePreview();
 
-  render();
+      document.getElementById("order-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (document.getElementById("order-botcheck").checked) return;
+
+        const submitBtn = e.target.querySelector("button[type=submit]");
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = TP.t("cart.order_sending");
+        errorEl.hidden = true;
+
+        const text = buildOrderText(lines, subtotal, nameEl.value, addrEl.value, notesEl.value);
+        const result = await TP.submitForm({
+          subject: `${settings.siteName} ${TP.t("cart.order_subject_prefix")} — ${nameEl.value}`,
+          from_name: nameEl.value,
+          email: emailEl.value,
+          replyto: emailEl.value,
+          Order: text
+        }, settings);
+
+        if (result.success) {
+          saveCart([]);
+          content.innerHTML = `
+            <div class="panel form-success">
+              <h4>${TP.t("cart.order_success_title")}</h4>
+              <p>${TP.t("cart.order_success_text")}</p>
+              <a href="shop.html" class="btn" style="margin-top:16px;">${TP.t("cart.browse_catalog")}</a>
+            </div>`;
+          orderFormOpen = false;
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+          errorEl.innerHTML = `${TP.esc(TP.t("form.error_text"))} <a href="mailto:${TP.esc(settings.email)}">${TP.esc(settings.email)}</a>`;
+          errorEl.hidden = false;
+        }
+      });
+
+      document.getElementById("copy-order-btn").addEventListener("click", async () => {
+        const text = buildOrderText(lines, subtotal, nameEl.value, addrEl.value, notesEl.value);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(TP.t("cart.copied_toast"));
+        } catch (e) {
+          showToast(TP.t("cart.copy_failed_toast"));
+        }
+      });
+    }
+
+    render();
+    TP.onLangChange(render);
+  });
 </script>
 </body>
 </html>

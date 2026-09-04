@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — TacticalPrints</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body data-page="shop">
+
+<div id="site-header"></div>
+
+<main>
+  <section class="section">
+    <div class="container" id="pd-container">
+      <p class="mono" style="color:var(--text-dim);">Loading…</p>
+    </div>
+  </section>
+
+  <section class="section reveal" style="padding-top:0;" id="related-section" hidden>
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="product.related_heading"></h2>
+        <p data-i18n="product.related_sub"></p>
+      </div>
+      <div class="product-grid" id="related-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/cart.js"></script>
+<script>
+  TP.ready(({ products, categories }) => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const product = products.find(p => p.id === id);
+    const container = document.getElementById("pd-container");
+
+    if (!product) {
+      container.innerHTML = `
+        <div class="error-page">
+          <div class="error-code mono">404</div>
+          <h1 style="margin-top:10px;">${TP.t("product.not_found_title")}</h1>
+          <p style="color:var(--text-dim); margin-bottom:24px;">${TP.t("product.not_found_sub")}</p>
+          <a href="shop.html" class="btn">${TP.t("product.back_to_shop")}</a>
+        </div>`;
+      TP.onLangChange(() => location.reload());
+      return;
+    }
+
+    document.title = `${product.name} — TacticalPrints`;
+    const cat = categories[product.category] || { label: product.category };
+    const images = TP.productImages(product);
+
+    let activeImg = 0;
+    let activeColor = (product.colors && product.colors[0]) || null;
+    let qty = 1;
+
+    function thumbsHTML() {
+      if (images.length < 2) return "";
+      return `<div class="pd-thumbs">${images.map((img, i) => `
+        <div class="pd-thumb ${i === activeImg ? "active" : ""}" data-thumb="${i}"><img src="${img}" alt=""></div>
+      `).join("")}</div>`;
+    }
+
+    function colorsHTML() {
+      if (!product.colors || !product.colors.length) return "";
+      return `
+        <div class="pd-field">
+          <div class="pd-field-label">${TP.t("product.color_label")} <span id="active-color-label">${TP.esc(activeColor)}</span></div>
+          <div class="swatch-row">${product.colors.map(c => `
+            <button type="button" class="swatch ${c === activeColor ? "active" : ""}" data-color="${TP.esc(c)}">${TP.esc(c)}</button>
+          `).join("")}</div>
+        </div>`;
+    }
+
+    function renderDetail() {
+      container.innerHTML = `
+        <div class="breadcrumb">
+          <a href="shop.html">${TP.t("nav.shop")}</a> <span>/</span>
+          <a href="shop.html?cat=${product.category}">${TP.esc(cat.label)}</a> <span>/</span>
+          <span>${TP.esc(product.name)}</span>
+        </div>
+        <div class="product-detail">
+          <div>
+            <div class="pd-gallery-main" id="pd-gallery-main">
+              ${product.badge ? `<span class="badge badge-orange" style="position:absolute;top:10px;left:10px;">${TP.esc(product.badge)}</span>` : ""}
+              <img src="${images[activeImg]}" alt="${TP.esc(product.name)}" id="pd-main-img">
+            </div>
+            ${thumbsHTML()}
+          </div>
+          <div>
+            <div class="pd-cat">${TP.esc(cat.label)}</div>
+            <h1 class="pd-title">${TP.esc(product.name)}</h1>
+            <div class="pd-price">${TP.money(product.price)}</div>
+            <p class="pd-desc">${TP.esc(product.desc)}</p>
+
+            ${product.adult ? `<div class="disclaimer" style="margin-bottom:20px;">${TP.t("product.adult_notice_html")}</div>` : ""}
+
+            <div id="color-field">${colorsHTML()}</div>
+
+            <div class="pd-field">
+              <div class="pd-field-label">${TP.t("product.qty_label")}</div>
+              <div class="qty-control" id="pd-qty-control">
+                <button type="button" id="qty-dec" aria-label="Decrease quantity">−</button>
+                <input type="text" value="${qty}" id="qty-input" readonly>
+                <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="pd-actions">
+              ${product.available === false
+                ? `<button class="btn btn-block" disabled>${TP.t("product.unavailable_btn")}</button>`
+                : `<button class="btn" id="pd-add-btn">${TP.t("product.add_to_cart")}</button><a href="cart.html" class="btn btn-outline">${TP.t("product.view_cart")}</a>`}
+            </div>
+
+            <div class="pd-specs">
+              <div class="spec-row"><span>${TP.t("product.sku_label")}</span><span>${TP.esc(product.id)}</span></div>
+              <div class="spec-row"><span>${TP.t("product.category_label")}</span><span>${TP.esc(cat.label)}</span></div>
+              <div class="spec-row"><span>${TP.t("product.availability_label")}</span><span>${product.available === false ? TP.t("product.unavailable_btn") : TP.t("product.printed_to_order")}</span></div>
+            </div>
+
+            <div class="hud-panel" style="margin-top:24px;">
+              <h4 style="font-size:14px; margin-bottom:8px;">${TP.t("product.full_details_heading")}</h4>
+              <p class="pd-details">${TP.esc(product.details || product.desc)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // gallery thumbs
+      container.querySelectorAll("[data-thumb]").forEach(th => {
+        th.addEventListener("click", () => {
+          activeImg = Number(th.dataset.thumb);
+          document.getElementById("pd-main-img").src = images[activeImg];
+          container.querySelectorAll("[data-thumb]").forEach(el => el.classList.toggle("active", Number(el.dataset.thumb) === activeImg));
+        });
+      });
+
+      // color swatches
+      container.querySelectorAll("[data-color]").forEach(s => {
+        s.addEventListener("click", () => {
+          activeColor = s.dataset.color;
+          container.querySelectorAll("[data-color]").forEach(el => el.classList.toggle("active", el.dataset.color === activeColor));
+          const label = document.getElementById("active-color-label");
+          if (label) label.textContent = activeColor;
+        });
+      });
+
+      // qty stepper
+      const qtyInput = document.getElementById("qty-input");
+      document.getElementById("qty-dec")?.addEventListener("click", () => { qty = Math.max(1, qty - 1); qtyInput.value = qty; });
+      document.getElementById("qty-inc")?.addEventListener("click", () => { qty = qty + 1; qtyInput.value = qty; });
+
+      // add to cart
+      document.getElementById("pd-add-btn")?.addEventListener("click", () => {
+        addToCart(product.id, qty, activeColor);
+      });
+    }
+
+    renderDetail();
+    TP.onLangChange(renderDetail);
+
+    // related products
+    const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+    if (related.length) {
+      const relSection = document.getElementById("related-section");
+      relSection.hidden = false;
+      TP.renderProductGrid(document.getElementById("related-grid"), related, categories);
+      TP.onLangChange(() => TP.renderProductGrid(document.getElementById("related-grid"), related, categories));
+    }
+  });
+</script>
+</body>
+</html>
