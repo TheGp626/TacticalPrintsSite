@@ -44,9 +44,13 @@ collections:
               - { label: "Name", name: "name", widget: "string" }
               - label: "Category"
                 name: "category"
-                widget: "select"
-                options: ["airsoft", "edc", "bookmarks", "chess"]
-                hint: "Must match a category Key above"
+                widget: "relation"
+                collection: "products"
+                file: "catalog"
+                value_field: "categories.*.key"
+                search_fields: ["categories.*.label", "categories.*.key"]
+                display_fields: ["categories.*.label"]
+                hint: "Pulled from the Categories list above — add a category there first, save, then it'll show up here"
               - { label: "Price (EUR)", name: "price", widget: "number", value_type: "float", min: 0 }
               - { label: "Short description", name: "desc", widget: "string", hint: "Shown on product cards" }
               - { label: "Full details", name: "details", widget: "text", required: false, hint: "Shown on the product page" }
