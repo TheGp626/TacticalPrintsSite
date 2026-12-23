@@ -1,37 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page Not Found — TacticalPrints</title>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<title>TacticalPrints macht Pause</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#14161a;color:#e9e6df;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  main{max-width:560px}
+  img{width:84px;height:84px;margin-bottom:28px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.15;margin-bottom:16px}
+  p{color:#b9b6ae}
+  hr{width:56px;border:0;border-top:3px solid #ff7f32;margin:30px auto}
+  h2{font-size:20px;margin-bottom:6px}
+</style>
 </head>
-<body data-page="">
-
-<div id="site-header"></div>
-
+<body>
 <main>
-  <section class="section">
-    <div class="container">
-      <div class="error-page">
-        <div class="error-code mono">404</div>
-        <h1 style="margin-top:10px;" data-i18n="error.title"></h1>
-        <p style="color:var(--text-dim); margin-bottom:24px;" data-i18n="error.sub"></p>
-        <div class="cta-row" style="justify-content:center; display:flex; gap:14px;">
-          <a href="index.html" class="btn" data-i18n="error.home_btn"></a>
-          <a href="shop.html" class="btn btn-outline" data-i18n="error.shop_btn"></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <img src="/assets/logo.svg" alt="TacticalPrints">
+  <h1>Wir machen gerade Pause</h1>
+  <p>Der Shop ist geschlossen. Bestellungen und Anfragen sind im Moment nicht möglich.</p>
+  <hr>
+  <div lang="en"><h2>We're taking a break</h2><p>The shop is closed. Orders and requests are not possible right now.</p></div>
 </main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/cart.js"></script>
-<script>TP.ready(() => {});</script>
 </body>
 </html>

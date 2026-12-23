@@ -1,115 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — TacticalPrints</title>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<title>TacticalPrints macht Pause</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#14161a;color:#e9e6df;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  main{max-width:560px}
+  img{width:84px;height:84px;margin-bottom:28px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.15;margin-bottom:16px}
+  p{color:#b9b6ae}
+  hr{width:56px;border:0;border-top:3px solid #ff7f32;margin:30px auto}
+  h2{font-size:20px;margin-bottom:6px}
+</style>
 </head>
-<body data-page="contact">
-
-<div id="site-header"></div>
-
+<body>
 <main>
-  <section class="section">
-    <div class="container" style="max-width:640px;">
-      <span class="eyebrow" data-i18n="contact.eyebrow"></span>
-      <h1 style="font-size:36px; margin-top:14px;" data-i18n="contact.title"></h1>
-      <p style="color:var(--text-dim);" data-i18n="contact.sub"></p>
-      <div class="disclaimer" style="margin-top:16px; border-color:var(--orange-dim); background:rgba(255,106,0,0.05);" data-i18n-html="contact.custom_hint_html"></div>
-
-      <div id="contact-form-wrap">
-        <form id="contact-form" style="margin-top:28px;">
-          <label for="name" data-i18n="contact.name_label"></label>
-          <input type="text" id="name" required>
-
-          <label for="email" data-i18n="contact.email_label"></label>
-          <input type="email" id="email" required>
-
-          <label for="topic" data-i18n="contact.topic_label"></label>
-          <select id="topic">
-            <option data-i18n="contact.topic_general"></option>
-            <option data-i18n="contact.topic_custom"></option>
-            <option data-i18n="contact.topic_bulk"></option>
-            <option data-i18n="contact.topic_airsoft"></option>
-            <option data-i18n="contact.topic_chess"></option>
-            <option data-i18n="contact.topic_other"></option>
-          </select>
-
-          <label for="message" data-i18n="contact.message_label"></label>
-          <textarea id="message" required></textarea>
-
-          <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
-
-          <p class="field-error" id="contact-error" hidden></p>
-
-          <button type="submit" class="btn btn-block" data-i18n="contact.submit"></button>
-        </form>
-      </div>
-
-      <div class="panel" style="margin-top:36px;" id="contact-panel"></div>
-    </div>
-  </section>
+  <img src="/assets/logo.svg" alt="TacticalPrints">
+  <h1>Wir machen gerade Pause</h1>
+  <p>Der Shop ist geschlossen. Bestellungen und Anfragen sind im Moment nicht möglich.</p>
+  <hr>
+  <div lang="en"><h2>We're taking a break</h2><p>The shop is closed. Orders and requests are not possible right now.</p></div>
 </main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/cart.js"></script>
-<script>
-  TP.ready(({ settings }) => {
-    function renderPanel() {
-      document.getElementById("contact-panel").innerHTML = `
-        <h4 style="margin-bottom:10px;">${TP.t("contact.other_ways_heading")}</h4>
-        <p style="color:var(--text-dim); margin:0 0 6px;">${TP.t("about.email_label")} <a href="mailto:${settings.email}">${settings.email}</a></p>
-        <p style="color:var(--text-dim); margin:0;">${TP.t("about.instagram_label")} <a href="https://instagram.com/${settings.instagram}" target="_blank" rel="noopener">@${settings.instagram}</a></p>
-      `;
-    }
-    renderPanel();
-    TP.onLangChange(renderPanel);
-
-    document.getElementById("contact-form").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      if (document.getElementById("botcheck").checked) return;
-
-      const submitBtn = e.target.querySelector("button[type=submit]");
-      const errorEl = document.getElementById("contact-error");
-      const name = document.getElementById("name").value;
-      const email = document.getElementById("email").value;
-      const topicSelect = document.getElementById("topic");
-      const topic = topicSelect.options[topicSelect.selectedIndex].textContent;
-      const message = document.getElementById("message").value;
-
-      const originalLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = TP.t("form.sending");
-      errorEl.hidden = true;
-
-      const result = await TP.submitForm({
-        subject: `[${topic}] ${settings.siteName} contact — ${name}`,
-        from_name: name,
-        email: email,
-        replyto: email,
-        Topic: topic,
-        Message: message
-      }, settings);
-
-      if (result.success) {
-        document.getElementById("contact-form-wrap").innerHTML = `
-          <div class="panel form-success" style="margin-top:28px;">
-            <h4>${TP.t("contact.success_title")}</h4>
-            <p>${TP.t("contact.success_text")}</p>
-          </div>`;
-      } else {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
-        errorEl.innerHTML = `${TP.esc(TP.t("form.error_text"))} <a href="mailto:${TP.esc(settings.email)}">${TP.esc(settings.email)}</a>`;
-        errorEl.hidden = false;
-      }
-    });
-  });
-</script>
 </body>
 </html>

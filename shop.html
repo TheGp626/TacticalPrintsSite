@@ -1,113 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop — TacticalPrints</title>
-<meta name="description" content="Browse TacticalPrints: airsoft attachments, EDC gear, bookmarks, and novelty chess sets.">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<title>TacticalPrints macht Pause</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#14161a;color:#e9e6df;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  main{max-width:560px}
+  img{width:84px;height:84px;margin-bottom:28px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.15;margin-bottom:16px}
+  p{color:#b9b6ae}
+  hr{width:56px;border:0;border-top:3px solid #ff7f32;margin:30px auto}
+  h2{font-size:20px;margin-bottom:6px}
+</style>
 </head>
-<body data-page="shop">
-
-<div id="site-header"></div>
-
+<body>
 <main>
-  <section class="section" style="padding-bottom:0;">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="shop-title"></h2>
-        <p id="shop-count"></p>
-      </div>
-      <div class="product-toolbar">
-        <div class="chip-row" id="filter-bar"></div>
-        <div class="toolbar-controls">
-          <input type="text" class="search-input" id="search-input" data-i18n-placeholder="shop.search_placeholder" aria-label="Search products">
-          <select class="sort-select" id="sort-select" aria-label="Sort products">
-            <option value="default" data-i18n="shop.sort_default"></option>
-            <option value="price-asc" data-i18n="shop.sort_price_asc"></option>
-            <option value="price-desc" data-i18n="shop.sort_price_desc"></option>
-            <option value="name-asc" data-i18n="shop.sort_name_asc"></option>
-          </select>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:24px;">
-    <div class="container">
-      <div class="product-grid" id="product-grid"></div>
-      <p id="no-results" class="empty-cart" style="display:none;" data-i18n="shop.no_results"></p>
-    </div>
-  </section>
+  <img src="/assets/logo.svg" alt="TacticalPrints">
+  <h1>Wir machen gerade Pause</h1>
+  <p>Der Shop ist geschlossen. Bestellungen und Anfragen sind im Moment nicht möglich.</p>
+  <hr>
+  <div lang="en"><h2>We're taking a break</h2><p>The shop is closed. Orders and requests are not possible right now.</p></div>
 </main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/cart.js"></script>
-<script>
-  TP.ready(({ products, categoryList, categories }) => {
-    const params = new URLSearchParams(window.location.search);
-    let activeCat = params.get("cat") || "all";
-    let searchTerm = "";
-    let sortMode = "default";
-
-    const filterBar = document.getElementById("filter-bar");
-    const grid = document.getElementById("product-grid");
-    const shopTitle = document.getElementById("shop-title");
-    const shopCount = document.getElementById("shop-count");
-    const noResults = document.getElementById("no-results");
-    const searchInput = document.getElementById("search-input");
-    const sortSelect = document.getElementById("sort-select");
-
-    function buildFilterBar() {
-      filterBar.innerHTML = "";
-      filterBar.appendChild(makeChip("all", TP.t("shop.chip_all")));
-      categoryList.forEach(cat => filterBar.appendChild(makeChip(cat.key, cat.label)));
-    }
-
-    function makeChip(key, label) {
-      const chip = document.createElement("button");
-      chip.className = "chip" + (key === activeCat ? " active" : "");
-      chip.textContent = label;
-      chip.addEventListener("click", () => {
-        activeCat = key;
-        const url = new URL(window.location);
-        if (key === "all") url.searchParams.delete("cat");
-        else url.searchParams.set("cat", key);
-        history.replaceState(null, "", url);
-        render();
-      });
-      return chip;
-    }
-
-    function render() {
-      buildFilterBar();
-      let list = activeCat === "all" ? products.slice() : products.filter(p => p.category === activeCat);
-
-      if (searchTerm.trim()) {
-        const q = searchTerm.trim().toLowerCase();
-        list = list.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
-      }
-
-      if (sortMode === "price-asc") list.sort((a, b) => a.price - b.price);
-      else if (sortMode === "price-desc") list.sort((a, b) => b.price - a.price);
-      else if (sortMode === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name));
-
-      shopTitle.textContent = activeCat === "all" ? TP.t("shop.title_all") : categories[activeCat].label;
-      shopCount.textContent = `${list.length} ${TP.itemCountLabel(list.length)}`;
-      noResults.style.display = list.length ? "none" : "block";
-      TP.renderProductGrid(grid, list, categories);
-    }
-
-    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; render(); });
-    sortSelect.addEventListener("change", (e) => { sortMode = e.target.value; render(); });
-
-    render();
-    TP.onLangChange(render);
-  });
-</script>
 </body>
 </html>

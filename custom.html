@@ -1,160 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom Order — TacticalPrints</title>
-<meta name="description" content="Request a custom 3D print from TacticalPrints — describe what you need, attach a reference photo, and get a quote back.">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<title>TacticalPrints macht Pause</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#14161a;color:#e9e6df;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  main{max-width:560px}
+  img{width:84px;height:84px;margin-bottom:28px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.15;margin-bottom:16px}
+  p{color:#b9b6ae}
+  hr{width:56px;border:0;border-top:3px solid #ff7f32;margin:30px auto}
+  h2{font-size:20px;margin-bottom:6px}
+</style>
 </head>
-<body data-page="custom">
-
-<div id="site-header"></div>
-
+<body>
 <main>
-  <section class="section">
-    <div class="container" style="max-width:720px;">
-      <span class="eyebrow" data-i18n="custom.eyebrow"></span>
-      <h1 style="font-size:36px; margin-top:14px;" data-i18n="custom.title"></h1>
-      <p style="color:var(--text-dim);" data-i18n="custom.sub"></p>
-
-      <div class="hud-panel" style="margin:28px 0 32px;">
-        <h4 style="font-size:14px; margin-bottom:14px;" data-i18n="custom.how_heading"></h4>
-        <div class="how-steps">
-          <div class="how-step"><span class="how-num">1</span><span data-i18n="custom.how_step1"></span></div>
-          <div class="how-step"><span class="how-num">2</span><span data-i18n="custom.how_step2"></span></div>
-          <div class="how-step"><span class="how-num">3</span><span data-i18n="custom.how_step3"></span></div>
-        </div>
-      </div>
-
-      <div id="custom-form-wrap">
-        <form id="custom-form">
-          <label for="c-name" data-i18n="custom.name_label"></label>
-          <input type="text" id="c-name" required>
-
-          <label for="c-email" data-i18n="custom.email_label"></label>
-          <input type="email" id="c-email" required>
-
-          <label for="c-desc" data-i18n="custom.desc_label"></label>
-          <textarea id="c-desc" required data-i18n-placeholder="custom.desc_placeholder" style="min-height:140px;"></textarea>
-
-          <div class="form-row-2">
-            <div>
-              <label for="c-qty" data-i18n="custom.qty_label"></label>
-              <input type="number" id="c-qty" min="1" value="1">
-            </div>
-            <div>
-              <label for="c-budget" data-i18n="custom.budget_label"></label>
-              <select id="c-budget">
-                <option value="" data-i18n="custom.budget_unsure"></option>
-                <option value="under20" data-i18n="custom.budget_under20"></option>
-                <option value="20-50" data-i18n="custom.budget_20_50"></option>
-                <option value="50-100" data-i18n="custom.budget_50_100"></option>
-                <option value="100plus" data-i18n="custom.budget_100plus"></option>
-              </select>
-            </div>
-          </div>
-
-          <label for="c-material" data-i18n="custom.material_label"></label>
-          <input type="text" id="c-material" data-i18n-placeholder="custom.material_placeholder">
-
-          <label for="c-image" data-i18n="custom.image_label"></label>
-          <div class="file-field">
-            <label for="c-image" class="file-btn" data-i18n="custom.choose_file"></label>
-            <input type="file" id="c-image" accept="image/*" style="display:none;">
-            <span class="file-name" id="c-image-name">—</span>
-          </div>
-          <p class="field-hint" data-i18n="custom.image_hint"></p>
-
-          <label for="c-notes" data-i18n="custom.notes_label"></label>
-          <textarea id="c-notes" data-i18n-placeholder="custom.notes_placeholder"></textarea>
-
-          <input type="checkbox" name="botcheck" id="c-botcheck" style="display:none;" tabindex="-1" autocomplete="off">
-
-          <p class="field-error" id="c-error" hidden></p>
-
-          <button type="submit" class="btn btn-block" id="c-submit" data-i18n="custom.submit"></button>
-        </form>
-      </div>
-    </div>
-  </section>
+  <img src="/assets/logo.svg" alt="TacticalPrints">
+  <h1>Wir machen gerade Pause</h1>
+  <p>Der Shop ist geschlossen. Bestellungen und Anfragen sind im Moment nicht möglich.</p>
+  <hr>
+  <div lang="en"><h2>We're taking a break</h2><p>The shop is closed. Orders and requests are not possible right now.</p></div>
 </main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/cart.js"></script>
-<script>
-  TP.ready(({ settings }) => {
-    const imageInput = document.getElementById("c-image");
-    const imageName = document.getElementById("c-image-name");
-    const errorEl = document.getElementById("c-error");
-    const MAX_BYTES = 5 * 1024 * 1024;
-
-    imageInput.addEventListener("change", () => {
-      const file = imageInput.files[0];
-      if (!file) { imageName.textContent = "—"; return; }
-      if (file.size > MAX_BYTES) {
-        errorEl.textContent = TP.t("custom.file_too_large");
-        errorEl.hidden = false;
-        imageInput.value = "";
-        imageName.textContent = "—";
-        return;
-      }
-      errorEl.hidden = true;
-      imageName.textContent = file.name;
-    });
-
-    document.getElementById("custom-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (document.getElementById("c-botcheck").checked) return;
-
-      const submitBtn = document.getElementById("c-submit");
-      const name = document.getElementById("c-name").value;
-      const email = document.getElementById("c-email").value;
-      const desc = document.getElementById("c-desc").value;
-      const qty = document.getElementById("c-qty").value;
-      const budgetSelect = document.getElementById("c-budget");
-      const budget = budgetSelect.options[budgetSelect.selectedIndex].textContent;
-      const material = document.getElementById("c-material").value;
-      const notes = document.getElementById("c-notes").value;
-
-      const originalLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = TP.t("form.sending");
-      errorEl.hidden = true;
-
-      const formData = new FormData();
-      formData.append("subject", `${settings.siteName} custom request — ${name}`);
-      formData.append("from_name", name);
-      formData.append("email", email);
-      formData.append("replyto", email);
-      formData.append("Description", desc);
-      formData.append("Quantity", qty);
-      formData.append("Budget", budget);
-      formData.append("Material / Color", material || "—");
-      formData.append("Notes", notes || "—");
-      const file = imageInput.files[0];
-      if (file) formData.append("attachment", file);
-
-      const result = await TP.submitFormData(formData, settings);
-
-      if (result.success) {
-        document.getElementById("custom-form-wrap").innerHTML = `
-          <div class="panel form-success">
-            <h4>${TP.t("custom.success_title")}</h4>
-            <p>${TP.t("custom.success_text")}</p>
-          </div>`;
-      } else {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
-        errorEl.innerHTML = `${TP.esc(TP.t("form.error_text"))} <a href="mailto:${TP.esc(settings.email)}">${TP.esc(settings.email)}</a>`;
-        errorEl.hidden = false;
-      }
-    });
-  });
-</script>
 </body>
 </html>

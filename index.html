@@ -1,114 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TacticalPrints — 3D Printed Gear for Airsoft, EDC & More</title>
-<meta name="description" content="TacticalPrints: 3D printed airsoft attachments, EDC gear, bookmarks, and novelty chess sets. Relaunching with a whole new lineup.">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<title>TacticalPrints macht Pause</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#14161a;color:#e9e6df;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+  main{max-width:560px}
+  img{width:84px;height:84px;margin-bottom:28px}
+  h1{font-size:clamp(28px,7vw,42px);line-height:1.15;margin-bottom:16px}
+  p{color:#b9b6ae}
+  hr{width:56px;border:0;border-top:3px solid #ff7f32;margin:30px auto}
+  h2{font-size:20px;margin-bottom:6px}
+</style>
 </head>
-<body data-page="home">
-
-<div id="site-header"></div>
-
+<body>
 <main>
-  <section class="hero">
-    <div class="container">
-      <span class="eyebrow" data-i18n="home.eyebrow"></span>
-      <h1 data-i18n="home.title"></h1>
-      <p class="lead" data-i18n="home.lead"></p>
-      <div class="cta-row">
-        <a href="shop.html" class="btn" data-i18n="home.cta_shop"></a>
-        <a href="about.html" class="btn btn-outline" data-i18n="home.cta_story"></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="trust-strip">
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item">
-          <div class="trust-icon">FDM</div>
-          <div class="trust-copy"><div class="t" data-i18n="trust.fdm_t"></div><div class="s" data-i18n="trust.fdm_s"></div></div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">1:1</div>
-          <div class="trust-copy"><div class="t" data-i18n="trust.order_t"></div><div class="s" data-i18n="trust.order_s"></div></div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">DE</div>
-          <div class="trust-copy"><div class="t" data-i18n="trust.shop_t"></div><div class="s" data-i18n="trust.shop_s"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" style="padding-bottom:0;">
-    <div class="container">
-      <div class="custom-cta-panel">
-        <div>
-          <span class="eyebrow" data-i18n="home.custom_eyebrow"></span>
-          <h2 style="margin-top:10px;" data-i18n="home.custom_heading"></h2>
-          <p data-i18n="home.custom_text"></p>
-        </div>
-        <a href="custom.html" class="btn" data-i18n="home.custom_cta"></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="home.cat_heading"></h2>
-        <p data-i18n="home.cat_sub"></p>
-      </div>
-      <div class="cat-grid" id="cat-grid"></div>
-    </div>
-  </section>
-
-  <div class="container"><div class="layer-rule"></div></div>
-
-  <section class="section reveal" style="padding-top:56px;">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="home.featured_heading"></h2>
-        <p data-i18n="home.featured_sub"></p>
-      </div>
-      <div class="product-grid" id="featured-grid"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="disclaimer" data-i18n-html="home.disclaimer_html"></div>
-    </div>
-  </section>
+  <img src="/assets/logo.svg" alt="TacticalPrints">
+  <h1>Wir machen gerade Pause</h1>
+  <p>Der Shop ist geschlossen. Bestellungen und Anfragen sind im Moment nicht möglich.</p>
+  <hr>
+  <div lang="en"><h2>We're taking a break</h2><p>The shop is closed. Orders and requests are not possible right now.</p></div>
 </main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
-<script src="assets/cart.js"></script>
-<script>
-  TP.ready(({ products, categoryList, categories }) => {
-    function render() {
-      const catGrid = document.getElementById("cat-grid");
-      catGrid.innerHTML = categoryList.map((cat, i) => `
-        <a href="shop.html?cat=${cat.key}" class="cat-tile">
-          <div class="cat-tile-bg" style="background:url('${TP.placeholderImg(cat.key, i)}') center/cover;"></div>
-          <div class="cat-tile-label">${TP.esc(cat.label)}<span>${TP.esc(cat.sub)}</span></div>
-        </a>
-      `).join("");
-
-      const featuredGrid = document.getElementById("featured-grid");
-      const featured = products.filter(p => p.featured).concat(products.slice(0, 2)).slice(0, 4);
-      TP.renderProductGrid(featuredGrid, featured, categories);
-    }
-    render();
-    TP.onLangChange(render);
-  });
-</script>
 </body>
 </html>
