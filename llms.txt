@@ -1,6 +1,6 @@
 # TacticalPrints
 
-> One-person 3D printing shop based in Germany that ships everywhere. It makes airsoft loadout parts, everyday-carry (EDC) items, bookmarks and chess sets, and takes custom print requests. Everything is printed to order, using FDM (e.g. PETG) or MSLA resin depending on the part.
+> One-person 3D printing shop based in Berlin, Germany that ships everywhere. It makes airsoft loadout parts, everyday-carry (EDC) items, bookmarks and chess sets, and takes custom print requests. Everything is printed to order, using FDM (e.g. PETG) or MSLA resin depending on the part.
 
 Good to know:
 
