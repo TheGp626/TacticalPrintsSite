@@ -14,50 +14,50 @@ Good to know:
 
 ## Pages
 
-- [Home](index.html): Overview, categories and featured prints
-- [Shop](shop.html): Full catalog with search, sorting and category filters
-- [Custom order](custom.html): Request a custom print with a description, quantity, rough budget and optional reference image (max. 5 MB); a quote and mockup check come before printing
-- [Info & disclaimer](about.html): The story behind the shop, plus notes on photos, colors and 18+ items
-- [Contact](contact.html): General questions, custom colors, and bulk or wholesale orders
+- [Home](https://tacticalprints.de/): Overview, categories and featured prints
+- [Shop](https://tacticalprints.de/shop.html): Full catalog with search, sorting and category filters
+- [Custom order](https://tacticalprints.de/custom.html): Request a custom print with a description, quantity, rough budget and optional reference image (max. 5 MB); a quote and mockup check come before printing
+- [Info & disclaimer](https://tacticalprints.de/about.html): The story behind the shop, plus notes on photos, colors and 18+ items
+- [Contact](https://tacticalprints.de/contact.html): General questions, custom colors, and bulk or wholesale orders
 
 ## Data
 
-- [Product catalog (JSON)](data/products.json): Source of truth for products, prices, colors and availability
+- [Product catalog (JSON)](https://tacticalprints.de/data/products.json): Source of truth for products, prices, colors and availability
 
 ## Airsoft & Loadout
 
-- [All Airsoft & Loadout](shop.html?cat=airsoft): Category page
-- [Modular Rail Clip Set (3pc)](product.html?id=as-01): Snap-on 20mm rail clips for pouches and accessories. PETG, field tested.
-- [Speedloader Funnel Adapter](product.html?id=as-02): Fits most 12g / mid-cap mags. Speeds up reloads between rounds.
-- [Muzzle Dust Cover](product.html?id=as-03): Keeps grit out of the barrel between games. Available in 14mm CCW/CW.
-- [Hop-Up Adjustment Tool](product.html?id=as-04): No more digging for an allen key mid-match. Clips to your belt.
-- [Low-Profile Sling Mount](product.html?id=as-05): QD-compatible sling attachment point, reinforced infill.
-- [BB Shell Casing Display Rack](product.html?id=as-06): Wall-mount rack for the empties you actually want to keep.
+- [All Airsoft & Loadout](https://tacticalprints.de/shop.html?cat=airsoft): Category page
+- [Modular Rail Clip Set (3pc)](https://tacticalprints.de/product.html?id=as-01): Snap-on 20mm rail clips for pouches and accessories. PETG, field tested.
+- [Speedloader Funnel Adapter](https://tacticalprints.de/product.html?id=as-02): Fits most 12g / mid-cap mags. Speeds up reloads between rounds.
+- [Muzzle Dust Cover](https://tacticalprints.de/product.html?id=as-03): Keeps grit out of the barrel between games. Available in 14mm CCW/CW.
+- [Hop-Up Adjustment Tool](https://tacticalprints.de/product.html?id=as-04): No more digging for an allen key mid-match. Clips to your belt.
+- [Low-Profile Sling Mount](https://tacticalprints.de/product.html?id=as-05): QD-compatible sling attachment point, reinforced infill.
+- [BB Shell Casing Display Rack](https://tacticalprints.de/product.html?id=as-06): Wall-mount rack for the empties you actually want to keep.
 
 ## EDC & Useful Stuff
 
-- [All EDC & Useful Stuff](shop.html?cat=edc): Category page
-- [Cable Management Clip Pack](product.html?id=edc-01): Keep desk cables from turning into a rat's nest. Set of 6.
-- [Folding Phone Stand](product.html?id=edc-02): Flat-pack, pocket-sized, actually holds your phone at an angle that works.
-- [Keychain Multi-Tool](product.html?id=edc-03): Bottle opener, flathead, box cutter hook — one solid piece.
-- [Desk Cable & Pen Organizer](product.html?id=edc-04): Because your desk doesn't have to look like a crime scene.
-- [EDC Pouch Belt Clip](product.html?id=edc-05): Universal MOLLE-compatible clip for small pouches and multitools.
-- [Headphone Stand](product.html?id=edc-06): Weighted base, minimal footprint, keeps your cans off the desk.
+- [All EDC & Useful Stuff](https://tacticalprints.de/shop.html?cat=edc): Category page
+- [Cable Management Clip Pack](https://tacticalprints.de/product.html?id=edc-01): Keep desk cables from turning into a rat's nest. Set of 6.
+- [Folding Phone Stand](https://tacticalprints.de/product.html?id=edc-02): Flat-pack, pocket-sized, actually holds your phone at an angle that works.
+- [Keychain Multi-Tool](https://tacticalprints.de/product.html?id=edc-03): Bottle opener, flathead, box cutter hook — one solid piece.
+- [Desk Cable & Pen Organizer](https://tacticalprints.de/product.html?id=edc-04): Because your desk doesn't have to look like a crime scene.
+- [EDC Pouch Belt Clip](https://tacticalprints.de/product.html?id=edc-05): Universal MOLLE-compatible clip for small pouches and multitools.
+- [Headphone Stand](https://tacticalprints.de/product.html?id=edc-06): Weighted base, minimal footprint, keeps your cans off the desk.
 
 ## Bookmarks
 
-- [All Bookmarks](shop.html?cat=bookmarks): Category page
-- [Skulls Bookmark](product.html?id=bm-01): The one that started it all. Lots of skulls, obviously.
-- [Steampunk Bookmark](product.html?id=bm-02): Gears, cogs, and a bit of brass-toned filament.
-- [Fantasy & Floral Bookmark](product.html?id=bm-03): Vines, blooms, and a little bit of magic.
-- [Post-Apocalyptic Bookmark](product.html?id=bm-04): For readers who like their aesthetics a little end-of-the-world.
+- [All Bookmarks](https://tacticalprints.de/shop.html?cat=bookmarks): Category page
+- [Skulls Bookmark](https://tacticalprints.de/product.html?id=bm-01): The one that started it all. Lots of skulls, obviously.
+- [Steampunk Bookmark](https://tacticalprints.de/product.html?id=bm-02): Gears, cogs, and a bit of brass-toned filament.
+- [Fantasy & Floral Bookmark](https://tacticalprints.de/product.html?id=bm-03): Vines, blooms, and a little bit of magic.
+- [Post-Apocalyptic Bookmark](https://tacticalprints.de/product.html?id=bm-04): For readers who like their aesthetics a little end-of-the-world.
 
 ## Novelty Chess
 
-- [All Novelty Chess](shop.html?cat=chess): Category page
-- [Novelty Chess Set — Full Board](product.html?id=ch-01): 18+. Yes, that kind of novelty set. Adults-only humor, full 32-piece board.
-- [Novelty Pawns (Set of 8)](product.html?id=ch-02): 18+. Replacement / expansion pawns for the full set above.
-- [Standard Chess Set — Tactical Edition](product.html?id=ch-03): For people who just want a nice chess set. Olive & orange finish, no jokes.
+- [All Novelty Chess](https://tacticalprints.de/shop.html?cat=chess): Category page
+- [Novelty Chess Set — Full Board](https://tacticalprints.de/product.html?id=ch-01): 18+. Yes, that kind of novelty set. Adults-only humor, full 32-piece board.
+- [Novelty Pawns (Set of 8)](https://tacticalprints.de/product.html?id=ch-02): 18+. Replacement / expansion pawns for the full set above.
+- [Standard Chess Set — Tactical Edition](https://tacticalprints.de/product.html?id=ch-03): For people who just want a nice chess set. Olive & orange finish, no jokes.
 
 ## Contact
 
